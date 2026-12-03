@@ -6,6 +6,7 @@
     <title>Weather App</title>
 </head>
 <body>
+       <link rel = "stylesheet" href = "styles.css">
        <h1>Weather App</h1>
         <input type="text" id ="cityInput" placeholder = "Enter city name">
         <button type="button" id = "searchButton">Search</button>
@@ -14,5 +15,21 @@
             <h2>Recent searches</h2>
             <div id="recentSearches"></div>
         </section>
+
+        <p id = "loading"></p>
+        <p id = "error"></p>
+
+        <section>
+            <h2 id = "cityName"></h2>
+            <p id = "temperature"></p>
+            <p id = "windSpeed"></p>
+            <p id = "weather"></p>
+        </section>
+
+        <section>
+            <h2>5-Day Forecast</h2>
+            <div id="forecast"></div>
+        </section>
+        <script src = "script.js"></script>
 </body>
 </html>
