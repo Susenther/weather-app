@@ -34,8 +34,15 @@ async function getCoordinates(city) {
     const longitude = data.results[0].longitude;
     return { latitude, longitude };
 }
-getCoordinates("Madurai").then((coordinates) => {
-    console.log(coordinates);
-});
+
+async function getWeather(latitude, longitude){
+     const url =`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto`;
+        const response = await fetch(url);
+        if(!response.ok){
+            throw new Error("Failed to fetch the data");
+        }
+        const data = await response.json();
+        return data;
+}
 
 
