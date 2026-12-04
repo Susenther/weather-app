@@ -4,12 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather App</title>
+    <link rel = "stylesheet" href = "style.css">
 </head>
 <body>
-       <link rel = "stylesheet" href = "styles.css">
-       <h1>Weather App</h1>
+       
+        <h1>Weather App</h1>
         <input type="text" id ="cityInput" placeholder = "Enter city name">
         <button type="button" id = "searchButton">Search</button>
+        <p id = "error"></p>
 
         <section>
             <h2>Recent searches</h2>
@@ -17,7 +19,7 @@
         </section>
 
         <p id = "loading"></p>
-        <p id = "error"></p>
+        
 
         <section>
             <h2 id = "cityName"></h2>
