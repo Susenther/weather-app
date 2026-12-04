@@ -81,6 +81,11 @@ function displayRecentSearches() {
         const chip  = document.createElement("button");
 
         chip.textContent = city;
+
+        chip.addEventListener("click", function(){
+            cityInput.value = city;
+            searchButton.click();
+        })
         recentSearches.appendChild(chip);
     });
 }
