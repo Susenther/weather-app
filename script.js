@@ -68,7 +68,7 @@ searchButton.addEventListener("click" , async function() {
         weather.textContent = getWeatherDescription(data.current.weather_code);
         console.log(data);
     } catch (err) {
-        error.textContent = "an error occured";
+        error.textContent = err.message;
         console.error(err);
     }finally{
         loading.textContent = "";
@@ -137,7 +137,7 @@ async function getCoordinates(city) {
     }
     const data = await response.json();
     if(!data.results || data.results.length == 0){
-        throw new Error("failed to fetch coordinates");
+        throw new Error("City not found");
     }
     const latitude = data.results[0].latitude;
     const longitude = data.results[0].longitude;
