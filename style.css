@@ -1,0 +1,101 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    max-width:1100px;
+    margin:0 auto;
+    padding : 20px;
+    font-family : Arial,sans-serif;
+    background-color:f1f5f9;
+}
+
+h1{
+    text-align:center;
+}
+
+input, button{
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #cbd5e1;
+    font-size:16px;
+}
+
+#searchButton{
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    background-color:royalblue;
+    color:white;
+    cursor:pointer;
+}
+
+#searchButton:hover{
+    background-color:blue;
+}
+
+#recentSearches{
+    display:flex;
+    flex-direction:row;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+#forecast{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+}
+
+@media(max-width:600px){
+    #forecast{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+#forecast > div{
+    background-color: lightslategrey;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+}
+
+#cityInput{
+    width: 70%;
+    max-width: 400px;
+    padding:10px;
+    border: 1px solid #cbd5e1;
+    border-radius:6px;
+    font-size:16px;
+    outline:none;
+}
+
+#cityInput:focus{
+    border-color:royalblue;
+}
+
+#searchButton{
+    padding: 10px 20px;
+}
+
+#cityName{
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+#temperature{
+    font-size: 26px;
+    font-weight:bold;
+    margin: 10px 0;
+}
+
+ #weather{
+    font-size:20px;
+    color:#475569;
+}
+
+#windSpeed{
+    font-size:20px;
+    color:#475569;
+}
+
