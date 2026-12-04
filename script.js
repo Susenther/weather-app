@@ -9,6 +9,8 @@ const windSpeed = document.getElementById('windSpeed');
 const weather = document.getElementById('weather');
 const forecast = document.getElementById('forecast');
 
+let recentCities = JSON.parse(localStorage.getItem("recentCities")) || [];
+
 searchButton.addEventListener("click" , async function() {
     const city = cityInput.value.trim();
 
@@ -19,8 +21,45 @@ searchButton.addEventListener("click" , async function() {
     error.textContent = "";
     loading.textContent = "Loading..";
     try {
+        forecast.innerHTML="";
+
+        
         const coordinates = await getCoordinates(city);
         const data = await getWeather(coordinates.latitude, coordinates.longitude);
+
+        recentCities = recentCities.filter(
+        name => name.toLowerCase() !== city.toLowerCase()
+         );
+
+        recentCities.unshift(city);
+        recentCities = recentCities.slice(0, 5);
+        localStorage.setItem("recentCities", JSON.stringify(recentCities));
+
+        displayRecentSearches();
+
+        for(let i = 0;i<5;i++){
+
+            const dayCard = document.createElement("div");
+
+            const date = data.daily.time[i];
+            const maxTemp = data.daily.temperature_2m_max[i];
+            const minTemp = data.daily.temperature_2m_min[i];
+            const weatherCode = data.daily.weather_code[i];
+            dayCard.innerHTML = `
+                <h3>${date}</h3>
+                <p> Max : ${maxTemp} °C</p>
+                <p> Min : ${minTemp} °C</p>
+                <p>${getWeatherDescription(weatherCode)}</p>
+            `;
+
+            forecast.appendChild(dayCard);
+
+            
+
+            console.log(data.daily.time[i]);
+            console.log(data.daily.temperature_2m_max[i]);
+            console.log(data.daily.temperature_2m_min[i]);
+        }
         cityName.textContent = city;
         temperature.textContent = `${data.current.temperature_2m} ${data.current_units.temperature_2m}`;
         windSpeed.textContent = `${data.current.wind_speed_10m} ${data.current_units.wind_speed_10m}`;
@@ -34,6 +73,19 @@ searchButton.addEventListener("click" , async function() {
     }
    
 });
+
+function displayRecentSearches() {
+    recentSearches.innerHTML = "";
+
+    recentCities.forEach(city => { 
+        const chip  = document.createElement("button");
+
+        chip.textContent = city;
+        recentSearches.appendChild(chip);
+    });
+}
+
+displayRecentSearches();
 
 function getWeatherDescription(code){
     const descriptions = {
