@@ -60,6 +60,10 @@ input, button{
     text-align:center;
 }
 
+#forecast > div:hover{
+     background-color:slateblue;
+}
+
 #cityInput{
     width: 70%;
     max-width: 400px;
@@ -99,3 +103,32 @@ input, button{
     color:#475569;
 }
 
+recentSearches button{
+    background-color:bluegray;
+    border:none;
+    border-radius:20px;
+    padding:8px 14px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+#loading{
+    color:royalblue;
+    font-weight:bold;
+    font-size:20px;
+}
+
+#error{
+    color:persianred;
+    font-weight:bold;
+}
+
+#forecast h3{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+#forecast p{
+    margin: 8px 2px;
+    font-size:14px;
+}
