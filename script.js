@@ -21,11 +21,13 @@ searchButton.addEventListener("click" , async function() {
     error.textContent = "";
     loading.textContent = "Loading..";
     try {
-        forecast.innerHTML="";
+        
 
         
         const coordinates = await getCoordinates(city);
         const data = await getWeather(coordinates.latitude, coordinates.longitude);
+
+        forecast.innerHTML="";
 
         recentCities = recentCities.filter(
         name => name.toLowerCase() !== city.toLowerCase()
@@ -128,14 +130,14 @@ function getWeatherDescription(code){
 }
 
 async function getCoordinates(city) {
-    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`;
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`;
     const response = await fetch(url);
     if(!response.ok){
         throw new Error('failed to fetch coordinates');
     }
     const data = await response.json();
     if(!data.results || data.results.length == 0){
-        throw new Error("city not found");
+        throw new Error("failed to fetch coordinates");
     }
     const latitude = data.results[0].latitude;
     const longitude = data.results[0].longitude;
