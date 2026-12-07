@@ -22,8 +22,6 @@ searchButton.addEventListener("click" , async function() {
     loading.textContent = "Loading..";
     try {
         
-
-        
         const coordinates = await getCoordinates(city);
         const data = await getWeather(coordinates.latitude, coordinates.longitude);
 
@@ -33,7 +31,7 @@ searchButton.addEventListener("click" , async function() {
         name => name.toLowerCase() !== city.toLowerCase()
          );
 
-        recentCities.unshift(city);
+        recentCities.unshift(coordinates.cityName);
         recentCities = recentCities.slice(0, 5);
         localStorage.setItem("recentCities", JSON.stringify(recentCities));
 
@@ -56,18 +54,13 @@ searchButton.addEventListener("click" , async function() {
 
             forecast.appendChild(dayCard);
 
-            
-
-            console.log(data.daily.time[i]);
-            console.log(data.daily.temperature_2m_max[i]);
-            console.log(data.daily.temperature_2m_min[i]);
         }
-        cityName.textContent = city;
+        cityName.textContent = coordinates.cityName;
         temperature.textContent = `${data.current.temperature_2m} ${data.current_units.temperature_2m}`;
         windSpeed.textContent = `${data.current.wind_speed_10m} ${data.current_units.wind_speed_10m}`;
         weather.textContent = getWeatherDescription(data.current.weather_code);
-        console.log(data);
-    } catch (err) {
+
+    } catch (err){
         error.textContent = err.message;
         console.error(err);
     }finally{
@@ -136,12 +129,13 @@ async function getCoordinates(city) {
         throw new Error('failed to fetch coordinates');
     }
     const data = await response.json();
-    if(!data.results || data.results.length == 0){
+    if(!data.results || data.results.length === 0){
         throw new Error("City not found");
     }
     const latitude = data.results[0].latitude;
     const longitude = data.results[0].longitude;
-    return { latitude, longitude };
+    const cityName = data.results[0].name;
+    return { cityName,latitude, longitude };
 }
 
 async function getWeather(latitude, longitude){
